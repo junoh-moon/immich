@@ -92,8 +92,8 @@ class BaseModule implements OnModuleInit, OnModuleDestroy {
 export class ApiModule extends BaseModule {}
 
 @Module({
-  imports: [...imports],
-  providers: [...common, { provide: IWorker, useValue: ImmichWorker.Microservices }, SchedulerRegistry],
+  imports: [...imports, ScheduleModule.forRoot()],
+  providers: [...common, { provide: IWorker, useValue: ImmichWorker.Microservices }],
 })
 export class MicroservicesModule extends BaseModule {}
 
